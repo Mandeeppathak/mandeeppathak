@@ -2,132 +2,74 @@
   <img src="./assets/mandeep-pathak-banner.svg" alt="Mandeep Pathak — Backend Software Engineer" width="100%" />
 </p>
 
-<p align="center">
+<p align="center">Backend Software Engineer at Capgemini, building Java and Spring Boot services. I care about clear APIs, distributed systems and practical AI applications that make real workflows more dependable.</p>
+
+## Selected work
+
+<h3><img src="./assets/icons/projects/fraud.svg" width="22" height="22" alt="" /> <a href="https://github.com/Mandeeppathak/fraud-engine">Fraud Detection Engine</a> <sup>FLAGSHIP</sup></h3>
+<p>Scores transaction events with five rule-based signals, Redis-backed baselines, MySQL decisions and live analyst alerts.<br /><sub>Java 17 · Spring Boot · Kafka · Redis · MySQL · Docker Compose</sub></p>
+
+<h3><img src="./assets/icons/projects/docmind.svg" width="22" height="22" alt="" /> <a href="https://github.com/Mandeeppathak/docmind13">DocMind</a></h3>
+<p>Turns uploaded PDFs into searchable text chunks; keyword retrieval supplies document context for LLM-assisted Q&amp;A.<br /><sub>Java 17 · Spring Boot · PDFBox · MySQL · JWT · Gemini API</sub></p>
+
+<h3><img src="./assets/icons/projects/bills.svg" width="22" height="22" alt="" /> <a href="https://github.com/Mandeeppathak/bills-and-renewals">Bills &amp; Renewals</a></h3>
+<p>Local-first Android reminders for bills and renewals, with on-device document OCR and a review step before saving.<br /><sub>Java · Android · Tesseract4Android · local storage</sub></p>
+
+<h3><img src="./assets/icons/projects/ghost.svg" width="22" height="22" alt="" /> <a href="https://github.com/Mandeeppathak/Ghost-API">GhostAPI</a></h3>
+<p>Browser-based privacy workflow for exposure notes and AI-assisted request drafts; provider calls use your own key.<br /><sub>HTML · CSS · JavaScript · browser localStorage · LLM APIs</sub></p>
+
+## Fraud Engine architecture
+
+```mermaid
+flowchart LR
+    Tx[Transaction] --> API[Spring Boot REST API]
+    API --> Pending[(MySQL pending)]
+    API --> Velocity[(Redis velocity)]
+    API --> Raw[Kafka transactions.raw]
+    Raw --> Score[Fraud scorer]
+    Velocity --> Score
+    Rules[(MySQL rule weights)] --> Score
+    History[(MySQL history)] --> Score
+    Score --> Scored[Kafka transactions.scored]
+    Scored --> Decide[Decision engine]
+    Decide --> Store[(MySQL decisions and cases)]
+    Decide --> Alerts[WebSocket alerts]
+    Alerts --> Dashboard[Analyst dashboard]
+```
+
+<details>
+  <summary>How the Fraud Engine works</summary>
+
+  The REST API stores a pending transaction in MySQL, increments a short-window velocity counter in Redis, initializes a location baseline when needed, and publishes to <code>transactions.raw</code> using the user ID as the Kafka key.
+
+  The scorer evaluates velocity, location, amount baseline, merchant category and recent IP history. Rule weights are read from MySQL; the risk score is capped at 100 and emitted to <code>transactions.scored</code>. The decision consumer updates the transaction and opens a fraud case for flagged or blocked results.
+
+  Flagged and blocked decisions are broadcast to the analyst dashboard over WebSocket/STOMP. Analyst feedback is published to Kafka, then updates the transaction/case and adjusts weights for fired rules.
+</details>
+
+## Technology
+
+### Languages
+<p><img src="./assets/icons/technology/openjdk.svg" width="16" height="16" alt="" /> Java &nbsp; <img src="./assets/icons/technology/javascript.svg" width="16" height="16" alt="" /> JavaScript &nbsp; <img src="./assets/icons/technology/python.svg" width="16" height="16" alt="" /> Python</p>
+
+### Backend
+<p><img src="./assets/icons/technology/springboot.svg" width="16" height="16" alt="" /> Spring Boot / Spring Security &nbsp; <img src="./assets/icons/technology/fastapi.svg" width="16" height="16" alt="" /> FastAPI &nbsp; <img src="./assets/icons/technology/flask.svg" width="16" height="16" alt="" /> Flask &nbsp; <img src="./assets/icons/technology/express.svg" width="16" height="16" alt="" /> Express &nbsp; REST APIs · JWT</p>
+
+### Databases and Messaging
+<p><img src="./assets/icons/technology/mysql.svg" width="16" height="16" alt="" /> MySQL &nbsp; <img src="./assets/icons/technology/redis.svg" width="16" height="16" alt="" /> Redis &nbsp; <img src="./assets/icons/technology/sqlite.svg" width="16" height="16" alt="" /> SQLite &nbsp; <img src="./assets/icons/technology/apachekafka.svg" width="16" height="16" alt="" /> Apache Kafka</p>
+
+### DevOps and Tools
+<p><img src="./assets/icons/technology/docker.svg" width="16" height="16" alt="" /> Docker &nbsp; <img src="./assets/icons/technology/apachemaven.svg" width="16" height="16" alt="" /> Maven &nbsp; <img src="./assets/icons/technology/gradle.svg" width="16" height="16" alt="" /> Gradle &nbsp; <img src="./assets/icons/technology/git.svg" width="16" height="16" alt="" /> Git</p>
+
+### AI and Automation
+<p><img src="./assets/icons/technology/googlegemini.svg" width="16" height="16" alt="" /> Gemini API &nbsp; RAG · OCR · scheduled workflow automation</p>
+
+## Connect
+
+<p>
   <a href="https://linkedin.com/in/mandeep-pathak-050501229/"><img src="./assets/icons/linkedin.svg" alt="Connect on LinkedIn" /></a>
   &nbsp;
   <a href="https://leetcode.com/u/themandeep_pathak/"><img src="./assets/icons/leetcode.svg" alt="Find me on LeetCode" /></a>
 </p>
 
-I'm a Backend Software Engineer at Capgemini, primarily building with Java, Spring Boot and REST APIs. I enjoy tracing a problem across service boundaries—designing event flows, data handling and integrations that stay clear as a system grows. I'm also exploring practical AI workflows and privacy-first applications.
-
-## Featured work
-
-### Fraud Detection Engine — flagship
-
-**Problem:** Assess incoming transactions and route suspicious activity for review.
-
-**Engineering:** A REST API records pending transactions, publishes events to Kafka, and scores five rule-based signals using Redis-backed velocity and user baselines. Decisions and fraud cases are stored in MySQL; flagged or blocked cases can raise WebSocket/STOMP dashboard alerts. Analyst feedback is processed asynchronously and adjusts rule weights.
-
-**Stack:** Java 17 · Spring Boot · Apache Kafka · Redis · MySQL · JWT · WebSocket/STOMP · Docker Compose
-
-[Repository](https://github.com/Mandeeppathak/fraud-engine)
-
-### DocMind
-
-**Problem:** Ask questions about uploaded PDF documents through an API.
-
-**Engineering:** Extracts PDF text, stores overlapping chunks in MySQL, retrieves candidate chunks with keyword search, and sends document context to an LLM API to draft an answer. This is keyword-based retrieval, not vector search.
-
-**Stack:** Java 17 · Spring Boot · PDFBox · MySQL · Spring Security/JWT · Gemini-compatible API
-
-[Repository](https://github.com/Mandeeppathak/docmind13)
-
-### Bills & Renewals
-
-**Problem:** Keep track of household bills, renewal dates and document expiries without sending records to a server.
-
-**Engineering:** A local-first Android app for reminders, document import and on-device OCR, with review steps before saving extracted details. Its source archive includes Java tests for reminder behavior and scan/OCR fixtures.
-
-**Stack:** Java · Android SDK · Tesseract4Android · local storage · Android alarms/notifications
-
-[Repository](https://github.com/Mandeeppathak/bills-and-renewals)
-
-### GhostAPI
-
-**Problem:** Organize personal data-exposure findings and prepare privacy-request drafts.
-
-**Engineering:** A single-page browser tool with user-configured AI provider keys and local browser settings. AI-assisted prompts are sent to the provider selected by the user; it is not a server-side API.
-
-**Stack:** HTML · CSS · JavaScript · browser localStorage · optional Anthropic, OpenAI, Gemini or Groq APIs
-
-[Repository](https://github.com/Mandeeppathak/Ghost-API)
-
-### Theater Seat Booking System — early prototype
-
-**Problem addressed by the project brief:** Prevent conflicting seat reservations when multiple people book the same show.
-
-**Current state:** The repository describes that goal, but its tracked JavaScript/JSX files are placeholders. Conflict handling and the rest of the booking flow are not implemented in the public source yet.
-
-**Stack:** JavaScript/JSX file skeleton; no package manifest is currently present.
-
-[Repository](https://github.com/Mandeeppathak/-Theater-Seat-Booking-System)
-
-## Fraud Engine: transaction flow
-
-```mermaid
-flowchart LR
-    Client[Transaction client] --> Ingest[Spring Boot REST API]
-    Ingest --> Pending[(MySQL pending transaction)]
-    Ingest --> Redis[(Redis velocity and baselines)]
-    Ingest --> Raw[Kafka transactions.raw]
-    Raw --> Scorer[Fraud scorer]
-    Redis --> Scorer
-    Weights[(MySQL rule weights)] --> Scorer
-    History[(MySQL transaction history)] --> Scorer
-    Scorer --> Scored[Kafka transactions.scored]
-    Scored --> Decision[Spring Boot decision engine]
-    Decision --> Results[(MySQL decisions and fraud cases)]
-    Decision --> Alerts[WebSocket STOMP alerts]
-    Alerts --> Dashboard[Analyst dashboard]
-    Analyst[Analyst review] --> FeedbackAPI[REST feedback API]
-    FeedbackAPI --> FeedbackTopic[Kafka feedback topic]
-    FeedbackTopic --> Feedback[Feedback processor]
-    Feedback --> Results
-    Feedback --> Weights
-```
-
-## Technology toolkit
-
-The compact brand icons below use static SVGs, with technology names retained as text.
-
-### Programming Languages
-<p>
-  <img height="18" src="https://cdn.simpleicons.org/openjdk" alt="Java" /> Java &nbsp;
-  <img height="18" src="https://cdn.simpleicons.org/javascript" alt="JavaScript" /> JavaScript &nbsp;
-  <img height="18" src="https://cdn.simpleicons.org/python" alt="Python" /> Python
-</p>
-
-### Backend & Frameworks
-<p>
-  <img height="18" src="https://cdn.simpleicons.org/springboot" alt="Spring Boot" /> Spring Boot / Spring Security &nbsp;
-  <img height="18" src="https://cdn.simpleicons.org/fastapi" alt="FastAPI" /> FastAPI &nbsp;
-  <img height="18" src="https://cdn.simpleicons.org/flask" alt="Flask" /> Flask &nbsp;
-  <img height="18" src="https://cdn.simpleicons.org/express" alt="Express" /> Express &nbsp; REST APIs
-</p>
-
-### Databases & Caching
-<p>
-  <img height="18" src="https://cdn.simpleicons.org/mysql" alt="MySQL" /> MySQL &nbsp;
-  <img height="18" src="https://cdn.simpleicons.org/redis" alt="Redis" /> Redis &nbsp;
-  <img height="18" src="https://cdn.simpleicons.org/sqlite" alt="SQLite" /> SQLite
-</p>
-
-### Messaging & Event Streaming
-<p><img height="18" src="https://cdn.simpleicons.org/apachekafka" alt="Apache Kafka" /> Apache Kafka</p>
-
-### DevOps & Tools
-<p>
-  <img height="18" src="https://cdn.simpleicons.org/docker" alt="Docker" /> Docker &nbsp;
-  <img height="18" src="https://cdn.simpleicons.org/apachemaven" alt="Apache Maven" /> Maven &nbsp;
-  <img height="18" src="https://cdn.simpleicons.org/gradle" alt="Gradle" /> Gradle &nbsp;
-  <img height="18" src="https://cdn.simpleicons.org/git" alt="Git" /> Git
-</p>
-
-### AI & Emerging Technologies
-Gemini and other LLM APIs · retrieval-augmented generation (RAG) · document OCR
-
-## Connect
-
-[LinkedIn](https://linkedin.com/in/mandeep-pathak-050501229/) · [LeetCode](https://leetcode.com/u/themandeep_pathak/)
-
-I leave activity cards and vanity metrics out of this page; GitHub's built-in contribution graph is the reliable activity view.
+GitHub's native contribution graph is the activity view; no third-party statistics or counters.

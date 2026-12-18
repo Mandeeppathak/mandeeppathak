@@ -1,0 +1,1 @@
+Technology logo marks are sourced from [Simple Icons](https://github.com/simple-icons/simple-icons) and stored locally so the profile does not depend on a remote icon service. Simple Icons are released under CC0 1.0; names remain visible beside the marks.
