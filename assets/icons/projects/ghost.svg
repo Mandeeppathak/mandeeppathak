@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32" role="img" aria-labelledby="title">
+  <title id="title">GhostAPI privacy tool</title>
+  <path d="M16 4 27 8v7c0 6.7-4.4 11-11 13-6.6-2-11-6.3-11-13V8z" fill="#111d30" stroke="#a99aff" stroke-width="1.7" stroke-linejoin="round"/>
+  <circle cx="16" cy="15" r="4" fill="none" stroke="#58d2dd" stroke-width="1.7"/>
+  <path d="M16 13v2l1.5 1M10 23h12" fill="none" stroke="#58d2dd" stroke-width="1.7" stroke-linecap="round"/>
+</svg>

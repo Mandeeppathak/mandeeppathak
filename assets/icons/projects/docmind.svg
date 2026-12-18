@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32" role="img" aria-labelledby="title">
+  <title id="title">DocMind</title>
+  <path d="M8 4h11l6 6v18H8z" fill="#111d30" stroke="#a99aff" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M19 4v7h6M12 16h9M12 20h9M12 24h6" fill="none" stroke="#58d2dd" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="m25 3 .8 2.2L28 6l-2.2.8L25 9l-.8-2.2L22 6l2.2-.8z" fill="#b8aaff"/>
+</svg>

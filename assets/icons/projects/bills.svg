@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32" role="img" aria-labelledby="title">
+  <title id="title">Bills and Renewals</title>
+  <rect x="5" y="7" width="22" height="21" rx="3" fill="#102234" stroke="#58d2dd" stroke-width="1.7"/>
+  <path d="M5 13h22M11 4v6M21 4v6" fill="none" stroke="#a99aff" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="m11 20 3 3 7-7" fill="none" stroke="#67dfc1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
