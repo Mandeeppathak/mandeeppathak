@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title description">
+  <title id="title">Mandeep Pathak — Backend Software Engineer</title>
+  <desc id="description">A dark blue backend architecture illustration with connected API, event-stream, cache and data nodes.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111820"/>
+      <stop offset=".58" stop-color="#101d30"/>
+      <stop offset="1" stop-color="#18182a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#54d6df"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#9bb6d1" stroke-opacity=".055"/>
+    </pattern>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#42c8d4" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#42c8d4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="360" rx="22" fill="url(#background)"/>
+  <rect width="1280" height="360" rx="22" fill="url(#grid)"/>
+  <ellipse cx="1040" cy="170" rx="300" ry="250" fill="url(#glow)"/>
+  <path d="M54 54H88" stroke="url(#accent)" stroke-width="3" stroke-linecap="round"/>
+  <text x="54" y="146" fill="#f3f7fb" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="54" font-weight="700" letter-spacing="-1.5">Mandeep Pathak</text>
+  <text x="57" y="190" fill="#c6d3e2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="500">Backend Software Engineer</text>
+  <text x="57" y="235" fill="#8ea3b8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" letter-spacing="2.2">JAVA  /  SPRING BOOT  /  DISTRIBUTED SYSTEMS</text>
+  <text x="57" y="303" fill="#8294a8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" letter-spacing="1.2">BUILDING SERVICES THAT CONNECT CLEANLY</text>
+  <g fill="none" stroke="url(#accent)" stroke-opacity=".55" stroke-width="1.6">
+    <path d="M766 108H893L957 170H1070"/>
+    <path d="M766 170H893"/>
+    <path d="M766 232H893L957 170"/>
+    <path d="M957 170L1025 108H1152"/>
+    <path d="M1070 170L1128 232H1192"/>
+  </g>
+  <g fill="#132438" stroke="#55cbd6" stroke-width="1.5">
+    <rect x="690" y="86" width="76" height="44" rx="10"/>
+    <rect x="690" y="148" width="76" height="44" rx="10"/>
+    <rect x="690" y="210" width="76" height="44" rx="10"/>
+  </g>
+  <g fill="#d5e6f4" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="middle">
+    <text x="728" y="113">REST</text>
+    <text x="728" y="175">EVENTS</text>
+    <text x="728" y="237">SERVICES</text>
+  </g>
+  <g fill="#18243a" stroke="#9f8bea" stroke-width="1.5">
+    <rect x="893" y="148" width="64" height="44" rx="10"/>
+    <rect x="1025" y="86" width="82" height="44" rx="10"/>
+    <rect x="1070" y="148" width="82" height="44" rx="10"/>
+    <rect x="1152" y="210" width="82" height="44" rx="10"/>
+  </g>
+  <g fill="#d7d2ef" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="middle">
+    <text x="925" y="175">KAFKA</text>
+    <text x="1066" y="113">REDIS</text>
+    <text x="1111" y="175">API</text>
+    <text x="1193" y="237">DATA</text>
+  </g>
+  <circle cx="957" cy="170" r="4" fill="#55d5dd">
+    <animate attributeName="opacity" values=".4;1;.4" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <path d="M54 329H1226" stroke="#c1d3e7" stroke-opacity=".12"/>
+</svg>
