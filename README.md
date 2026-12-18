@@ -66,20 +66,21 @@ I'm a Backend Software Engineer at Capgemini, primarily building with Java, Spri
 
 ```mermaid
 flowchart LR
-    Client[Transaction client] --> API[REST API / transaction ingestor]
-    API --> Pending[(MySQL<br/>pending transaction)]
-    API --> Redis[(Redis<br/>velocity + user baselines)]
-    API --> Raw[Kafka<br/>transactions.raw]
-    Raw --> Scorer[Fraud scorer<br/>five rule signals]
+    Client[Transaction client] --> Ingest[Spring Boot REST API]
+    Ingest --> Pending[(MySQL pending transaction)]
+    Ingest --> Redis[(Redis velocity and baselines)]
+    Ingest --> Raw[Kafka transactions.raw]
+    Raw --> Scorer[Fraud scorer]
     Redis --> Scorer
-    Weights[(MySQL<br/>rule weights)] --> Scorer
-    Scorer --> Scored[Kafka<br/>transactions.scored]
-    Scored --> Decision[Decision engine]
-    Decision --> Results[(MySQL<br/>decision + fraud case)]
-    Decision --> Alerts[WebSocket / STOMP]
+    Weights[(MySQL rule weights)] --> Scorer
+    History[(MySQL transaction history)] --> Scorer
+    Scorer --> Scored[Kafka transactions.scored]
+    Scored --> Decision[Spring Boot decision engine]
+    Decision --> Results[(MySQL decisions and fraud cases)]
+    Decision --> Alerts[WebSocket STOMP alerts]
     Alerts --> Dashboard[Analyst dashboard]
-    Analyst[Analyst feedback] --> FeedbackAPI[Feedback API]
-    FeedbackAPI --> FeedbackTopic[Kafka<br/>feedback topic]
+    Analyst[Analyst review] --> FeedbackAPI[REST feedback API]
+    FeedbackAPI --> FeedbackTopic[Kafka feedback topic]
     FeedbackTopic --> Feedback[Feedback processor]
     Feedback --> Results
     Feedback --> Weights
